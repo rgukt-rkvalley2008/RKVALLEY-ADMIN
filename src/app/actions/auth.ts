@@ -33,7 +33,7 @@ export async function verifyUserLogin(email: string, password?: string) {
 
   const snap = await getDocs(query(collection(db, "users"), where("email", "==", emailId)));
   const userDoc = snap.docs[0];
-  const user = userDoc ? { id: userDoc.id, ...(userDoc.data() as Record<string, any>) } : null;
+  const user: Record<string, any> | null = userDoc ? { id: userDoc.id, ...(userDoc.data() as Record<string, any>) } : null;
 
   let normalizedRole: "admin" | "faculty" = "faculty";
   let displayName = "Administrator";

@@ -125,7 +125,7 @@ export async function getUserProfile(email: string): Promise<UserProfileData | n
 
     const snap = await getDocs(query(collection(db, "users"), where("email", "==", targetEmail)));
     const userDoc = snap.docs[0];
-    const user = userDoc ? { id: userDoc.id, ...(userDoc.data() as Record<string, any>) } : null;
+    const user: Record<string, any> | null = userDoc ? { id: userDoc.id, ...(userDoc.data() as Record<string, any>) } : null;
     if (!user) return null;
     return {
       id: String(user.id),
@@ -154,7 +154,7 @@ export async function updateUserProfile(data: {
 
     const snap = await getDocs(query(collection(db, "users"), where("email", "==", targetEmail)));
     const userDoc = snap.docs[0];
-    const user = userDoc ? { id: userDoc.id, ...(userDoc.data() as Record<string, any>) } : null;
+    const user: Record<string, any> | null = userDoc ? { id: userDoc.id, ...(userDoc.data() as Record<string, any>) } : null;
     if (!user) {
       return { success: false, message: "User not found in system." };
     }
