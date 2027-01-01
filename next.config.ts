@@ -13,8 +13,18 @@ const cspHeader = [
   "frame-ancestors 'none'"
 ].join("; ");
 
+const mainSiteUrl = (process.env.MAIN_SITE_URL || "http://localhost:5000").replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async rewrites() {
+    return [
+      {
+        source: "/images/:path*",
+        destination: `${mainSiteUrl}/images/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {
