@@ -13,7 +13,8 @@ const cspHeader = [
   "frame-ancestors 'none'"
 ].join("; ");
 
-const mainSiteUrl = (process.env.MAIN_SITE_URL || "http://localhost:5000").replace(/\/$/, "");
+const rawMainSiteUrl = (process.env.MAIN_SITE_URL || "http://localhost:5000").trim().replace(/\/$/, "");
+const mainSiteUrl = /^https?:\/\//i.test(rawMainSiteUrl) ? rawMainSiteUrl : `https://${rawMainSiteUrl}`;
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
